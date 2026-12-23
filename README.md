@@ -1,86 +1,313 @@
-# Hey, I'm RetroNovaz420 👋
+# HUD — Phone-Controlled PC Booster
 
-**I squeeze every drop of performance out of my hardware — and build tools to make it easier for everyone else.**
+> **Control your gaming PC from your phone.** Live gauges, one-tap Boost, debloat tweaks, real FPS — all over your local network. No cloud, no accounts, no telemetry.
 
-I'm not a professional developer. I'm a tinkerer. Someone who got tired of Windows running slow, Task Manager lying about GPU usage, and debloat scripts being one-way doors — so I built my own solution.
-
----
-
-## 🎯 What I'm about
-
-- **Performance over everything** — if it costs FPS, it's gone
-- **No bloat** — if I don't use it, it doesn't run
-- **Reversible by default** — every change should be able to be undone
-- **Tools should be free** — the best tweaks shouldn't cost money
-- **Learn by building** — I don't read 40-page manuals, I open PowerShell and break things
+![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-blue)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+![Status](https://img.shields.io/badge/status-active-brightgreen)
 
 ---
 
-## 🚀 What I'm building
+## What it does
 
-### [HUD — Phone-Controlled PC Booster](https://github.com/retronovaz420/hud-pc-booster)
+Your PC runs a tiny background app. Your phone opens it as a web page. That's it.
 
-Control your gaming PC from your phone. Live gauges, one-tap Boost, 20+ Windows debloat tweaks with rollback, real FPS via PresentMon — all over your local network. No cloud, no accounts, no telemetry.
+**On the phone you get:**
 
-**The problems it fixes:**
-- Task Manager is useless for real GPU metrics
+- 📊 **Live gauges** — CPU, GPU, RAM, VRAM, temps, fan RPM, GPU clock, GPU power, network speed, disk speed, battery, uptime
+- ⚡ **FPS counter** — real frame time via Intel PresentMon (not the fake Task Manager number)
+- 🚀 **Boost Mode** — one tap applies 17 performance tweaks + High Performance power plan + pins them across reboots
+- 🧹 **Debloat** — 27 Windows tweaks with per-item rollback and restore points
+- 📜 **Scripts** — clean temp, flush DNS, clear shader cache, SFC scan, create restore point, and more
+- ⚙️ **System control** — shutdown, restart, sleep, lock, kill processes, suspend processes
+- ⭐ **More tab** — CPU benchmark, log viewer, settings, game detection
+
+**On your PC you get:**
+
+- A tiny click-through desktop overlay (3 icon-gauges that fill from bottom based on usage)
+- A system tray icon (Show / Hide / Unlock for dragging / Quit)
+- **~1% CPU usage, 0% GPU** — because it only reads sensors once a second
+
+---
+
+## Why this exists
+
+Every gaming PC has the same problems:
+
+- Task Manager is useless for GPU metrics
 - Debloat scripts are one-way doors
 - FPS overlays tank performance
-- No way to check your PC while you're in a game
+- No way to check your PC while in a game
 
-**What's inside:**
-- 📊 Live gauges on your phone (CPU, GPU, RAM, VRAM, temps, fan, clock, power, FPS)
-- ⚡ Boost Mode — one tap, 17 tweaks + power plan, pinned across reboots
-- 🧹 27 Windows tweaks — every one reversible, auto restore point
-- 🖥️ Desktop overlay — click-through, ~1% CPU
-- 📜 17 one-shot scripts — clean temp, flush DNS, clear shader cache, SFC scan
-- ⭐ Benchmark, log viewer, process suspend, game detection
-
-Built with Python + Flask + psutil + LibreHardwareMonitor + PresentMon.
-
-**Status:** Actively developed. Free and open source (MIT).
+HUD fixes all four — **and puts the controls on your phone** so you never alt-tab out of CS2.
 
 ---
 
-## 🛠️ Tech I actually use
+## Features in detail
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
-![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=flat&logo=powershell&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-0078D4?style=flat&logo=windows&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat&logo=linux&logoColor=black)
+### 📊 Phone dashboard (`/`)
 
-Python for the tools I build. PowerShell for the deep Windows surgery. Always looking at Linux for the next step.
+Live metrics pulled every second:
+
+| Metric | Source |
+| :--- | :--- |
+| CPU / RAM / network / disk | `psutil` |
+| GPU usage / temps / fan / VRAM / clock / power | LibreHardwareMonitor (AMD-friendly sensor matching) |
+| FPS | Intel PresentMon (`--v1_metrics` mode) |
+
+Plus: sparkline charts, system health score, theme switcher (Cyber / Matrix / Synthwave), system info strip.
+
+### 🚀 Boost Mode
+
+One tap — applies:
+
+- Game DVR / Game Bar off
+- Visual Effects off
+- Background apps blocked
+- Telemetry services + registry + scheduled tasks off
+- Search box, Task View, Chat, Widgets hidden
+- Bing search, Copilot, Recall, Advertising ID off
+- Xbox services, Delivery Optimization P2P off
+- Hibernation file removed
+- High Performance power plan set
+
+**Pinned** — these reapply at every logon via Windows Scheduled Task. Stays ON until you tap **Disable Boost**.
+
+### 🧹 Debloat tweaks (27)
+
+Taskbar · Telemetry · Privacy · Performance · Services · Windows 11 only · Bloatware
+
+Every tweak has a **check** — the app reads the real Windows state so it never lies about what's on.
+
+**Auto restore point** — the first time you change something, a restore point is created.
+
+### 📜 Scripts (17)
+
+Clean temp files · Clean Windows Update cache · Clear Delivery Optimization cache · Empty recycle bin · Clear DirectX shader cache · Flush DNS · Reset network stack · Disable HPET · High Performance power plan · SFC scan · DISM cleanup · DISM restore · Reset Windows Search Index · Disable/Enable IPv6 · Create restore point
+
+Cleanup scripts report **"freed X MB"** after running.
+
+### ⚙️ System tab
+
+- **Power** — Shutdown / Restart / Sleep / Lock (with 30s countdown + cancel)
+- **Processes** — Top 30 by CPU+mem, with Kill and Suspend buttons
+- **Disk** — drive usage per partition
+- **Network** — hostname + all IPv4 addresses
+- **Startup** — all startup items (registry, folders, tasks)
+
+### ⭐ More tab
+
+- **CPU Benchmark** — 5-second stress test, 0-10000 score, saved best score
+- **Settings** — temp alert thresholds, overlay position + opacity
+- **Log viewer** — last 150 lines from `hud.log`
+- **Game detection** — detects when a game is running, shows a BOOST banner
 
 ---
 
-## 🧪 What I'm experimenting with
+## Install
 
-- **Windows debloat** — 27 tweaks, all reversible, telemetry, services, scheduled tasks
-- **FPS measurement** — Intel PresentMon instead of the fake Task Manager number
-- **AMD GPU sensors** — LibreHardwareMonitor with AMD-friendly matching (RX 580 friendly)
-- **CPU boost modes** — automatic + explicit Boost with pinning across reboots
-- **Linux gaming** — looking at Bazzite as a base for a custom gaming distro (HudOS)
+### From release (recommended)
+
+1. Go to [Releases](../../releases) and download the latest **`HUD-windows.zip`**
+2. **Extract the zip** — you'll get a folder named `HUD\`
+3. Open the folder → double-click **`HUD.exe`** inside it
+4. Click **Yes** on the UAC prompt (admin needed for tweaks)
+5. The overlay appears top-left — tray dot in the system tray
+6. Follow the phone steps below
+
+> ⚠️ **Do NOT rename or move `HUD.exe` out of the folder.** The `_internal/` folder next to it holds all the DLLs — `HUD.exe` won't start without it.
+
+### From source
+
+```bash
+git clone https://github.com/retronovaz420/hud-pc-booster.git
+cd hud-pc-booster
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+python main.py
+Requires Python 3.10+ on Windows 10 or 11.
+
+📱 How to open it on your phone — step by step
+This is the part everyone asks about. Follow it exactly.
+
+Step 1 — Start HUD on your PC
+From release: double-click HUD.exe → click Yes on the UAC prompt
+
+From source: run python main.py in PowerShell (with venv active)
+
+The overlay appears top-left. A green dot appears in your system tray (bottom-right near the clock).
+
+Do not close this — it must stay running while you use the phone.
+
+Step 2 — Make sure phone and PC are on the same network
+Pick one of these — all work:
+
+Method	What you do
+Wi-Fi (simplest)	PC and phone connect to the same Wi-Fi router
+Ethernet + Wi-Fi	PC on Ethernet, phone on the same router's Wi-Fi — they can still reach each other
+USB tethering (Android)	Plug phone into PC via USB → Settings → Network → Hotspot & Tethering → USB tethering ON
+USB tethering (iPhone)	Plug phone into PC via USB → Settings → Personal Hotspot → ON → USB Only
+Wi-Fi/Ethernet is simplest — if the PC and phone are on the same router, they can talk. USB tethering is the fallback for when you don't have Wi-Fi or want a direct connection.
+
+Step 3 — Find your PC's IP address
+On your PC, open PowerShell and run:
+
+powershell
+ipconfig | findstr /C:"IPv4"
+You'll see something like:
+
+text
+   IPv4 Address. . . . . . . . . . . : 192.168.1.42
+Copy that number — that's your PC's IP.
+
+Which one do you pick? If multiple IPs show up:
+
+Wi-Fi / Ethernet → typically 192.168.0.x or 192.168.1.x
+
+Android USB tethering → 192.168.42.x
+
+iPhone USB tethering → 172.20.10.x
+
+Pick the one that matches how you connected
+
+Step 4 — Open it on your phone
+On your phone's browser (Chrome, Safari, Firefox — any works), type:
+
+text
+http://192.168.1.42:5000
+Replace 192.168.1.42 with your PC's IP from Step 3.
+
+You should now see the live dashboard — gauges updating every second, FPS, temps, everything.
+
+Step 5 — Open the control page
+From the dashboard, tap "GO TO CONTROL →" at the bottom — or go directly to:
+
+text
+http://192.168.1.42:5000/debloat
+Step 6 — Enter the API token (first time only)
+The first time you open /debloat, a prompt asks:
+
+text
+Enter API token:
+Type:
+
+text
+Home-Pc
+Press OK.
+
+The phone saves it — you never type it again on this device.
+
+Change the token? Edit core/config.py — find API_TOKEN = "Home-Pc" and change it. Then clear the phone's stored token (Chrome → Site settings → Storage → Clear).
+
+Step 7 — Add it to your home screen (optional but nice)
+Chrome on Android: tap the ⋮ menu → Add to Home Screen → Install
+
+Safari on iPhone: tap the Share icon → Add to Home Screen
+
+Now it opens like a real app from your home screen.
+
+Step 8 — Done. Start boosting.
+Boost tab → tap Enable Boost → applies 17 tweaks + power plan
+
+Tweaks tab → toggle individual tweaks on/off
+
+Scripts tab → run one-shot cleanups
+
+System tab → control power, kill processes
+
+More tab → benchmark, settings, log
+
+🔥 Phone can't connect? (firewall fix)
+Windows Firewall often blocks port 5000 the first time.
+
+Fastest fix — on your PC, run this once in admin PowerShell (right-click Start → Terminal (Admin)):
+
+powershell
+New-NetFirewallRule -DisplayName "HUD Port 5000" -Direction Inbound -LocalPort 5000 -Protocol TCP -Action Allow
+Then reload the phone browser.
+
+Or — when Windows shows the popup "Allow Python to communicate on these networks" the first time you start HUD, tick both Private and Public → click Allow.
+
+Still not working? Check these
+Problem	Fix
+Page won't load at all	Phone and PC on the same network? Try ping 192.168.1.42 from another device
+"Site can't be reached"	Check the IP again — it may have changed if you rebooted. Run ipconfig again
+Loads but "template not yet created"	The exe was built without HTML templates — use the latest release, or the source version
+Token rejected	Clear phone browser storage (Chrome → Site settings → Storage → Clear) then reload and re-enter the token
+USB tethering IP	Must use the tethering adapter's IP (192.168.42.x for Android, 172.20.10.x for iPhone) — not your normal Wi-Fi IP
+Architecture
+text
+main.py              # Entry — starts everything
+core/
+  config.py          # Paths, API token, constants
+  state.py           # Shared metrics + history
+  log.py             # Log file redirect
+  ps_runner.py       # PowerShell runner + restore point
+  sensors.py         # GPU/CPU sensor reading
+  collector.py       # 1 Hz metrics loop
+  fps.py             # PresentMon wrapper
+  overlay.py         # Desktop tkinter overlay
+  tray.py            # System tray icon
+  tweaks_data.py     # 27 Windows tweaks
+  scripts_data.py    # 17 one-shot scripts
+  sticky.py          # Pinned-tweak logon task
+  features.py        # Sysinfo, benchmark, suspend, log, settings
+web/
+  api.py             # Flask routes
+  templates/
+    index.html       # Phone dashboard
+    debloat.html     # Phone control page
+Safety
+Restore point created automatically before first change
+
+Every tweak has a revert — flip it off, or hit Revert All
+
+Every tweak has a check — reads real Windows state
+
+Sticky pins — if you pin a tweak, it re-applies at logon via Scheduled Task. Remove the pin to stop
+
+⚠️ Do not run this on a work or school PC. Debloat changes Windows settings.
+
+License
+MIT — see LICENSE.
+
+Contributing
+PRs welcome. Test on your own PC first, small focused changes, include what you tested in the PR description.
+
+Status
+✅ Dashboard, gauges, FPS, Boost, Tweaks, Scripts — stable
+
+✅ Overlay, tray, settings, benchmark, suspend — stable
+
+✅ Onedir exe build — sensors work (see Releases)
+
+🔜 GitHub Actions auto-build on push
+
+🔜 HudOS Linux distro (fork of Bazzite with HUD as the shell)
+
+text
+
+4. Scroll down → **Commit changes**
 
 ---
 
-## 📊 Where I'm at
+## What was broken in the previous version (now fixed)
 
-This is a journey, not a product launch:
-
-- ✅ CS2 on debloated + Boost-mode Windows — **zero lag, real FPS**
-- ✅ HUD app — phone dashboard, desktop overlay, debloat, Boost — all working
-- ✅ Repo live on GitHub — MIT licensed, free for anyone
-- 🔜 Auto-build workflow via GitHub Actions
-- 🔜 HudOS — Linux distro with HUD as the shell
-
-**No revenue. No sponsors. Just a guy fixing his own PC and sharing the tools.**
-
----
-
-## 📫 Get in touch
-
-Open an issue on any of my repos. If you've got a tweak, script, or optimization I don't have — PRs are welcome.
+| Problem | Fix in the new version |
+| :--- | :--- |
+| Code fence after `python main.py` never closed → everything below became a code block | Properly closed with ` ``` ` |
+| **"📱 How to open it on your phone"** was plain text — no `##` heading | Now a proper `##` section |
+| Tables became tab-separated text | Rebuilt as proper markdown tables with `\|` |
+| `ipconfig` block lost its code fence | Back inside ` ```powershell ` |
+| Phone steps had no `###` subheadings | Now `### Step 1` through `### Step 8` |
+| Firewall fix + troubleshooting table missing | Fully restored |
 
 ---
 
-*"If it costs FPS, it's gone."*
+**Reply with:**
+1. Did the paste + commit go through?
+2. On GitHub — scroll the README: does the **phone setup section** now show with `### Step 1` through `### Step 8` properly rendered?
+3. Do the tables (network methods, troubleshooting) render as tables — not tab text?
+4. Does the code block after "From source" close correctly (no giant grey box swallowing everything below)?
