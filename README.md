@@ -305,9 +305,3 @@ text
 | Firewall fix + troubleshooting table missing | Fully restored |
 
 ---
-
-**Reply with:**
-1. Did the paste + commit go through?
-2. On GitHub — scroll the README: does the **phone setup section** now show with `### Step 1` through `### Step 8` properly rendered?
-3. Do the tables (network methods, troubleshooting) render as tables — not tab text?
-4. Does the code block after "From source" close correctly (no giant grey box swallowing everything below)?
